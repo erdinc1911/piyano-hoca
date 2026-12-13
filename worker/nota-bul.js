@@ -8,7 +8,8 @@
   - /zip?u=...      Mutopia'nın .zip içindeki MIDI'lerinin adlarını listeler.
   - /durum          Her kaynağı kısa bir aramayla dener (kurulum kontrolü için).
 
-  Kaynaklar: IMSLP, KernScores, Mutopia, piano-midi.de, CPDL.
+  Kaynaklar: IMSLP, KernScores, Mutopia, CPDL.
+  (piano-midi.de otomatik istekleri reddettiği için kullanılmıyor.)
   Sadece aşağıdaki adreslerden dosya indirir; başka bir site için kullanılamaz.
 */
 
@@ -44,7 +45,7 @@ export default {
       if (url.pathname === '/indir') return await indir(url, cors);
       if (url.pathname === '/zip') return await zipListe(url, cors);
       if (url.pathname === '/durum') return await durum(cors, ctx);
-      if (url.pathname === '/') return jsonYanit({ ad: 'Piyano Hoca nota bul', surum: 3, tamam: true }, 200, cors);
+      if (url.pathname === '/') return jsonYanit({ ad: 'Piyano Hoca nota bul', surum: 4, tamam: true }, 200, cors);
       return jsonYanit({ hata: 'Bilinmeyen adres' }, 404, cors);
     } catch (e) {
       return jsonYanit({ hata: String((e && e.message) || e) }, 500, cors);
@@ -174,7 +175,6 @@ const KAYNAKLAR = {
   imslp: { ad: 'IMSLP', ara: imslpAra },
   kern: { ad: 'KernScores', ara: kernAra },
   mutopia: { ad: 'Mutopia', ara: mutopiaAra },
-  pianomidi: { ad: 'piano-midi.de', ara: pianoMidiAra },
   cpdl: { ad: 'CPDL', ara: cpdlAra }
 };
 
@@ -257,13 +257,13 @@ function mutopiaCoz(html, taban) {
 
 /* ---- KernScores: tam not kodlamaları, MIDI olarak verilir ---- */
 // KernScores birkaç adresten yayın yapıyor; biri yanıt vermezse sıradakini dene
-const KERN_TABANLAR = ['https://kern.humdrum.org', 'http://kern.humdrum.org', 'http://kern.ccarh.org'];
+const KERN_TABANLAR = ['https://kern.humdrum.org'];
 async function kernAra(q) {
   let sonHata = null;
   for (const taban of KERN_TABANLAR) {
     const adres = taban + '/search?s=t&keyword=' + encodeURIComponent(q);
     try {
-      const html = await metinGetir(adres, { sure: 6000 });
+      const html = await metinGetir(adres, { sure: 4000 });
       return kernCoz(html, taban);
     } catch (e) {
       sonHata = e;

@@ -1850,7 +1850,7 @@ details.cek-bolum[open] > summary::after { content: '▾'; }
             <div id="nb-liste"></div>
             <details class="kaynak-bilgi">
               <summary>Nasıl çalışır?</summary>
-              <p class="ipucu">IMSLP, KernScores, Mutopia, piano-midi.de ve CPDL arşivlerinde aynı anda arar. 🎼 MusicXML en temiz notayı verir. 🎹 "Notadan yazılmış" MIDI'ler de düzgün çıkar. 🎧 "Piyanoda çalınmış" MIDI'lerde ritim yazımı dağınık olabilir. Arşivlerde eserler orijinal adlarıyla kayıtlı; sık kullanılan Türkçe adlar (Ay Işığı, Türk Marşı, noktürn, vals…) otomatik çevrilir. ＋ Ekle ile eser kütüphanene girer ve internetsiz de açılır.</p>
+              <p class="ipucu">IMSLP, KernScores, Mutopia ve CPDL arşivlerinde aynı anda arar. 🎼 MusicXML en temiz notayı verir. 🎹 "Notadan yazılmış" MIDI'ler de düzgün çıkar. Arşivlerde eserler orijinal adlarıyla kayıtlı; sık kullanılan Türkçe adlar (Ay Işığı, Türk Marşı, noktürn, vals…) otomatik çevrilir. ＋ Ekle ile eser kütüphanene girer ve internetsiz de açılır.</p>
               <p class="ipucu">Arama sunucusu: <span id="nb-sunucu-adres"></span> <button id="nb-sunucu-degistir" type="button" class="ikinci-dugme nb-kucuk">Değiştir</button></p>
             </details>
           </div>
@@ -2172,7 +2172,7 @@ details.cek-bolum[open] > summary::after { content: '▾'; }
             <summary>🔍 Nota bul</summary>
             <ul>
               <li><b>Kütüphane → 🔍 Nota bul</b> sekmesinde eserin ya da bestecinin adını yaz, <b>Ara</b>'ya bas. Beğendiğin sonucu <b>＋ Ekle</b> ile kütüphanene al.</li>
-              <li>Sonuçlar üç gruptadır: 🎼 MusicXML (en temiz), 🎹 notadan yazılmış MIDI, 🎧 piyanoda çalınmış MIDI (ritim yazımı dağınık olabilir).</li>
+              <li>Sonuçlar iki gruptadır: 🎼 MusicXML (en temiz) ve 🎹 notadan yazılmış MIDI.</li>
               <li>Bulamazsan eserin İngilizce ya da orijinal adını (ör. "Moonlight Sonata", "Nocturne Op. 9") veya sadece besteciyi dene.</li>
               <li><b>İlk kurulum:</b> Arama, senin Cloudflare hesabındaki küçük bir sunucu (Worker) üzerinden yapılır. Kodu depodaki <code>worker/nota-bul.js</code> dosyasındadır. Worker adresini Nota bul sekmesinde bir kez girersin.</li>
             </ul>
@@ -2205,7 +2205,7 @@ details.cek-bolum[open] > summary::after { content: '▾'; }
               <li><b>Hazır eserler:</b> Besteciler telif süresi dolmuş (kamu malı) bestecilerdir. Notalar, MuseScore'da kullanıcılar tarafından "CC0 / Kamu Malı" olarak paylaşıldığı bildirilen kayıtlardan alınmıştır. Bu lisans beyanları yükleyenlere aittir, biz bağımsız olarak doğrulamadık.</li>
               <li>Notalar kullanıcılar tarafından hazırlandığı ve MIDI'den dönüştürüldüğü için bazı yerlerde hata olabilir.</li>
               <li><b>Kendi dosyaların:</b> Eklediğin MIDI ve MusicXML dosyaları yalnızca bu cihazda saklanır, kimseyle paylaşılmaz ve hazır eserlerle karışmaz. Telifli bir dosyayı eklersen sorumluluk sana aittir.</li>
-              <li><b>Nota bul:</b> Bulunan dosyalar IMSLP, KernScores, Mutopia, piano-midi.de ve CPDL arşivlerinden gelir; her dosyanın lisansı kendi sayfasındadır (Kaynak ↗). Aradığın kelimeler senin Cloudflare sunucun üzerinden bu sitelere gönderilir, başka bir yere gönderilmez.</li>
+              <li><b>Nota bul:</b> Bulunan dosyalar IMSLP, KernScores, Mutopia ve CPDL arşivlerinden gelir; her dosyanın lisansı kendi sayfasındadır (Kaynak ↗). Aradığın kelimeler senin Cloudflare sunucun üzerinden bu sitelere gönderilir, başka bir yere gönderilmez.</li>
               <li><b>Gizlilik:</b> Çalışma kayıtların, favorilerin, notların ve puanların yalnızca bu cihazdaki tarayıcıda tutulur. Sunucuya gönderilmez. Yedeğini Kütüphane'den alabilirsin.</li>
               <li><b>Sesler:</b> Piyano sesleri Salamander Grand Piano V3'ten (Alexander Holm, CC BY 3.0) gelir. Ayrıntı Ayarlar sekmesinde.</li>
               <li>Bir hata, sorun ya da hak talebi için: <a href="mailto:erdinc1911@gmail.com">erdinc1911@gmail.com</a>. Hak talebi gelen eser uygulamadan kaldırılır.</li>
@@ -7455,7 +7455,7 @@ function piyanoSesBaslat(ctx, cikis, midi, t, sure, guc) {
   <script>
 /*
   NOTA BUL (Aşama 18)
-  - Kütüphane → 🔍 Nota bul: IMSLP, KernScores, Mutopia, piano-midi.de ve CPDL'de arar.
+  - Kütüphane → 🔍 Nota bul: IMSLP, KernScores, Mutopia ve CPDL'de arar.
   - Aramayı kullanıcının kendi Cloudflare Worker'ı yapar (tarayıcı başka sitelere doğrudan erişemez).
   - Bulunan dosya içe aktarma modülüyle (NOTA_IC) okunur ve kütüphaneye eklenir.
 */
@@ -7566,7 +7566,7 @@ function piyanoSesBaslat(ctx, cikis, midi, t, sure, guc) {
     const sorgu = cevir(yazilan);
     try { localStorage.setItem(SON_ARAMA_ANAHTAR, yazilan); } catch (e) {}
     $('nb-liste').textContent = '';
-    mesaj('Aranıyor' + (sadeTr(sorgu) !== sadeTr(yazilan) ? ': "' + sorgu + '"' : '') + ' … (5 arşiv, 10 saniye kadar sürebilir)');
+    mesaj('Aranıyor' + (sadeTr(sorgu) !== sadeTr(yazilan) ? ': "' + sorgu + '"' : '') + ' … (birkaç saniye sürebilir)');
     $('nb-ara-dugme').disabled = true;
     try {
       const v = await jsonAl(sunucu() + '/ara?q=' + encodeURIComponent(sorgu));
