@@ -45,7 +45,8 @@ export default {
       if (url.pathname === '/indir') return await indir(url, cors);
       if (url.pathname === '/zip') return await zipListe(url, cors);
       if (url.pathname === '/durum') return await durum(cors, ctx);
-      if (url.pathname === '/') return jsonYanit({ ad: 'Piyano Hoca nota bul', surum: 4, tamam: true }, 200, cors);
+      if (url.pathname === '/tani') return await tani(url, cors);
+      if (url.pathname === '/') return jsonYanit({ ad: 'Piyano Hoca nota bul', surum: 5, tamam: true }, 200, cors);
       return jsonYanit({ hata: 'Bilinmeyen adres' }, 404, cors);
     } catch (e) {
       return jsonYanit({ hata: String((e && e.message) || e) }, 500, cors);
@@ -573,6 +574,30 @@ function zipOku(u8) {
     return new Uint8Array(await akis.arrayBuffer());
   }
   return { girdiler: girdiler, ac: ac };
+}
+
+/* ---------------- Tanı (indirme sorunlarını görmek için) ---------------- */
+
+async function tani(url, cors) {
+  const adres = url.searchParams.get('u') || '';
+  if (!siteIzinli(adres)) return jsonYanit({ hata: 'izinsiz site' }, 400, cors);
+  const adimlar = [];
+  let simdiki = adres;
+  for (let i = 0; i < 5; i++) {
+    const y = await getir(simdiki, { headers: { Cookie: 'imslpdisclaimeraccepted=yes' }, redirect: 'manual', sure: 15000 });
+    const tur = y.headers.get('Content-Type') || '';
+    const yer = y.headers.get('Location');
+    const adim = { url: simdiki, durum: y.status, tur: tur, yer: yer };
+    if (!yer && tur.indexOf('text/html') >= 0) {
+      const h = await y.text();
+      adim.baslik = etiketSil((h.match(/<title>([\s\S]*?)<\/title>/i) || [])[1] || '');
+      adim.baglantilar = (h.match(/href\s*=\s*["'][^"']*(?:\/files\/|imglnks|\.mid|\.mxl|\.xml|Disclaimer)[^"']*["']/gi) || []).slice(0, 8);
+    }
+    adimlar.push(adim);
+    if (!yer) break;
+    simdiki = mutlak(yer, simdiki);
+  }
+  return jsonYanit({ adimlar: adimlar }, 200, cors);
 }
 
 /* ---------------- Kurulum kontrolü ---------------- */
