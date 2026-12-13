@@ -256,13 +256,24 @@ function mutopiaCoz(html, taban) {
 }
 
 /* ---- KernScores: tam not kodlamaları, MIDI olarak verilir ---- */
+// KernScores birkaç adresten yayın yapıyor; biri yanıt vermezse sıradakini dene
+const KERN_TABANLAR = ['https://kern.humdrum.org', 'http://kern.humdrum.org', 'http://kern.ccarh.org'];
 async function kernAra(q) {
-  const adres = 'https://kern.humdrum.org/search?s=t&keyword=' + encodeURIComponent(q);
-  const html = await metinGetir(adres);
-  return kernCoz(html, adres);
+  let sonHata = null;
+  for (const taban of KERN_TABANLAR) {
+    const adres = taban + '/search?s=t&keyword=' + encodeURIComponent(q);
+    try {
+      const html = await metinGetir(adres, { sure: 6000 });
+      return kernCoz(html, taban);
+    } catch (e) {
+      sonHata = e;
+    }
+  }
+  throw sonHata || new Error('KernScores yanıt vermedi');
 }
 
 function kernCoz(html, taban) {
+  taban = String(taban).replace(/^(https?:\/\/[^/]+).*$/, '$1');
   const sonuc = [];
   const gorulen = new Set();
   const re = /<a[^>]+href\s*=\s*["']([^"']*ksdata\?[^"']*)["'][^>]*>([\s\S]*?)<\/a>/gi;
@@ -283,8 +294,8 @@ function kernCoz(html, taban) {
     sonuc.push({
       baslik: baslik.slice(0, 160), besteci: besteci, ek: decodeURIComponent(loc).split('/').slice(4).join(' '),
       bicim: 'mid', zip: false, temiz: true,
-      url: 'https://kern.humdrum.org/cgi-bin/ksdata?location=' + loc + '&file=' + dosya + '&format=midi',
-      sayfa: 'https://kern.humdrum.org/cgi-bin/ksdata?location=' + loc + '&file=' + dosya + '&format=info',
+      url: taban + '/cgi-bin/ksdata?location=' + loc + '&file=' + dosya + '&format=midi',
+      sayfa: taban + '/cgi-bin/ksdata?location=' + loc + '&file=' + dosya + '&format=info',
       lisans: 'Araştırma ve kişisel kullanım (KernScores koşulları)'
     });
     if (sonuc.length >= 40) break;
@@ -294,7 +305,7 @@ function kernCoz(html, taban) {
 
 /* ---- piano-midi.de: arama yok; besteci sayfalarından dizin kurulur (7 gün saklanır) ---- */
 async function pianoMidiAra(q, ctx) {
-  const dizin = await onbellekli('pianomidi-dizin1', 7 * 86400, ctx, pianoMidiDizin);
+  const dizin = await onbellekli('pianomidi-dizin2', 7 * 86400, ctx, pianoMidiDizin);
   const kel = kelimeler(q);
   return dizin
     .map((d) => ({ d: d, p: eslesme(d.baslik + ' ' + d.besteci, kel) }))
@@ -308,7 +319,8 @@ async function pianoMidiAra(q, ctx) {
 }
 
 async function pianoMidiDizin() {
-  const ana = 'https://www.piano-midi.de/midi_files.htm';
+  // Sitenin https sertifikası bozuk (Cloudflare 526 veriyor), bu yüzden http
+  const ana = 'http://www.piano-midi.de/midi_files.htm';
   const html = await metinGetir(ana);
   const sayfalar = new Set();
   html.replace(/href\s*=\s*["']([^"'#]+\.htm)["']/gi, (m, h) => {
