@@ -46,7 +46,7 @@ export default {
       if (url.pathname === '/zip') return await zipListe(url, cors);
       if (url.pathname === '/durum') return await durum(cors, ctx);
       if (url.pathname === '/tani') return await tani(url, cors);
-      if (url.pathname === '/') return jsonYanit({ ad: 'Piyano Hoca nota bul', surum: 5, tamam: true }, 200, cors);
+      if (url.pathname === '/') return jsonYanit({ ad: 'Piyano Hoca nota bul', surum: 6, tamam: true }, 200, cors);
       return jsonYanit({ hata: 'Bilinmeyen adres' }, 404, cors);
     } catch (e) {
       return jsonYanit({ hata: String((e && e.message) || e) }, 500, cors);
@@ -185,7 +185,7 @@ async function ara(url, cors, ctx) {
   const istenen = (url.searchParams.get('k') || Object.keys(KAYNAKLAR).join(','))
     .split(',').filter((k) => KAYNAKLAR[k]);
 
-  const sonuc = await onbellekli('ara1|' + sade(q) + '|' + istenen.join(','), 86400, ctx, async () => {
+  const sonuc = await onbellekli('ara2|' + sade(q) + '|' + istenen.join(','), 86400, ctx, async () => {
     const hatalar = {};
     const parcalar = await Promise.all(istenen.map(async (k) => {
       try {
@@ -203,7 +203,7 @@ async function ara(url, cors, ctx) {
     });
     // Ortak sıralama: önce MusicXML, sonra temiz MIDI, sonra yorumlu MIDI; her grupta eşleşmeye göre
     const sira = (s) => (s.bicim === 'mxl' || s.bicim === 'musicxml' ? 0 : s.temiz ? 1 : 2);
-    liste.sort((a, b) => sira(a) - sira(b) || b.puan - a.puan || a.baslik.localeCompare(b.baslik));
+    liste.sort((a, b) => sira(a) - sira(b) || (a.disaridan ? 1 : 0) - (b.disaridan ? 1 : 0) || b.puan - a.puan || a.baslik.localeCompare(b.baslik));
     // Aynı dosya iki kez çıkmasın
     const gorulen = new Set();
     liste = liste.filter((s) => (gorulen.has(s.url + '|' + (s.uye || '')) ? false : gorulen.add(s.url + '|' + (s.uye || ''))));
@@ -424,6 +424,8 @@ function imslpSayfaCoz(html, baslik) {
       besteci: bb.besteci, ek: dosyaAdi,
       bicim: bicim, zip: false, temiz: true,
       url: 'https://imslp.org/wiki/Special:ImagefromIndex/' + no,
+      // IMSLP otomatik indirmeye izin vermiyor: dosya kullanıcının tarayıcısında indirilir
+      disaridan: true,
       sayfa: sayfa,
       lisans: 'IMSLP (dosya sayfasındaki lisansa bakın)'
     });
