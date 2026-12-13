@@ -44,7 +44,7 @@ export default {
       if (url.pathname === '/indir') return await indir(url, cors);
       if (url.pathname === '/zip') return await zipListe(url, cors);
       if (url.pathname === '/durum') return await durum(cors, ctx);
-      if (url.pathname === '/') return jsonYanit({ ad: 'Piyano Hoca nota bul', surum: 1, tamam: true }, 200, cors);
+      if (url.pathname === '/') return jsonYanit({ ad: 'Piyano Hoca nota bul', surum: 2, tamam: true }, 200, cors);
       return jsonYanit({ hata: 'Bilinmeyen adres' }, 404, cors);
     } catch (e) {
       return jsonYanit({ hata: String((e && e.message) || e) }, 500, cors);
