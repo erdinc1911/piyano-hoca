@@ -1,7 +1,0 @@
-{
-  // Piyano Hoca – Nota bul aracısı. Cloudflare bu klasörü (worker) her güncellemede kendisi yayınlar.
-  "name": "nota-bul",
-  "main": "nota-bul.js",
-  "compatibility_date": "2026-12-01",
-  "workers_dev": true
-}
